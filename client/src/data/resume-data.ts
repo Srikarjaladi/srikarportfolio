@@ -98,7 +98,7 @@ export const experiences: Experience[] = [
   {
     id: "ucd",
     company: "University of Colorado Denver",
-    role: "Graduate Student Assistant",
+    role: "Graduate Research Assistant",
     duration: "2023 – 2024",
     location: "Denver, CO",
     highlights: [

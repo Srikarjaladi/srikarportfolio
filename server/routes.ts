@@ -75,7 +75,7 @@ function generateChatbotResponse(message: string): string {
   if (message.includes("gpa") || message.includes("grade")) {
     const ms = education.find(e => e.id === "ucd-ms");
     if (ms) {
-      return `Srikar graduated with a **GPA of ${ms.gpa}** from the University of Colorado Denver, where he earned his M.S. in Computer Science. His focus areas included ${ms.focus.join(", ")}. It's a testament to his dedication to academic excellence while balancing work as a Graduate Student Assistant!`;
+      return `Srikar graduated with a **GPA of ${ms.gpa}** from the University of Colorado Denver, where he earned his M.S. in Computer Science. His focus areas included ${ms.focus.join(", ")}. It's a testament to his dedication to academic excellence while balancing work as a Graduate Research Assistant!`;
     }
   }
 

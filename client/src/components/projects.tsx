@@ -183,11 +183,14 @@ export function Projects() {
             <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle className="text-3xl font-display flex items-center gap-4">
-                  {iconMap[selectedProject.icon] && (
-                    <div className="p-3 rounded-xl bg-primary/10">
-                      {iconMap[selectedProject.icon]({ className: "h-8 w-8 text-primary" })}
-                    </div>
-                  )}
+                  {(() => {
+                    const Icon = iconMap[selectedProject.icon];
+                    return Icon ? (
+                      <div className="p-3 rounded-xl bg-primary/10">
+                        <Icon className="h-8 w-8 text-primary" />
+                      </div>
+                    ) : null;
+                  })()}
                   {selectedProject.name}
                 </DialogTitle>
               </DialogHeader>
