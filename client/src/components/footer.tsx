@@ -50,17 +50,12 @@ export function Footer() {
                 </span>
               ))}
             </div>
-            <p className="text-xs text-muted-foreground mt-4 italic">
-              Tip: Try the Konami code ↑↑↓↓←→←→BA
-            </p>
           </div>
         </div>
 
         <div className="pt-8 border-t border-border text-center">
-          <p className="text-sm text-muted-foreground flex items-center justify-center gap-2">
-            Made with <Heart className="h-4 w-4 text-destructive fill-destructive" /> by Srikar Jaladi
-            <span className="mx-2">•</span>
-            <span>{new Date().getFullYear()}</span>
+          <p className="text-sm text-muted-foreground">
+            Made By Srikar Jaladi@Treviant LLC, 2025 copyright
           </p>
         </div>
       </div>

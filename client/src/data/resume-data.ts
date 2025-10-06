@@ -139,6 +139,13 @@ export const achievements: Achievement[] = [
     description: "India's largest coding competition",
   },
   {
+    id: "ccna",
+    title: "CCNA Certification",
+    rank: "Certified",
+    total: "Cisco",
+    description: "Cisco Certified Network Associate",
+  },
+  {
     id: "founder",
     title: "Treviant LLC Founder",
     rank: "5 Apps",
@@ -161,7 +168,7 @@ export const education: Education[] = [
     institution: "SRM Institute of Science & Technology",
     degree: "B.Tech. in Computer Science",
     duration: "2016 – 2020",
-    gpa: "N/A",
+    gpa: "9.01",
     focus: ["Software Engineering", "Competitive Coding", "Student Projects"],
   },
 ];
