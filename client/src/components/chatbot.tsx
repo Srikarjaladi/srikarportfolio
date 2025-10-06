@@ -89,7 +89,7 @@ export function Chatbot() {
     {
       id: "1",
       role: "assistant",
-      content: "👋 Hi! I'm Srikar's AI assistant. I can help you learn about:\n\n• His projects (StorySphere, Finquora, OptionEdge, AI Resume Generator, etc.)\n• His experience and work history\n• His skills and technical expertise\n• His achievements and rankings\n• His education background\n• His journey from engineer to entrepreneur\n• How to contact him\n\nWhat would you like to explore?",
+      content: "👋 Hi! I'm Srikar's AI assistant. I can help you learn about:\n\n• His projects (StorySphere, Finquora, OptionEdge, AI Resume Generator, etc.)\n• His company story (Treviant LLC)\n• His experience and work history\n• His skills and technical expertise\n• His achievements and rankings\n• His education background\n• His journey from engineer to entrepreneur\n• How to contact him\n\nWhat would you like to explore?",
       timestamp: new Date(),
     },
   ]);
@@ -166,10 +166,10 @@ export function Chatbot() {
   };
 
   const suggestedQuestions = [
-    "Tell me about your projects",
+    "Tell me about Treviant LLC",
+    "What's your company story?",
+    "What are your projects?",
     "What's Srikar's GPA?",
-    "What are your achievements?",
-    "How can I contact you?",
   ];
 
   return (

@@ -123,10 +123,18 @@ function generateChatbotResponse(message: string): string {
   }
 
   // Treviant
-  if (message.includes("treviant") || message.includes("founder") || message.includes("company")) {
+  if (message.includes("treviant") || message.includes("founder") || (message.includes("company") && message.includes("story"))) {
     const treviant = experiences.find(e => e.id === "treviant");
     if (treviant) {
-      return `**Treviant LLC** is Srikar's company where he serves as Founder & Principal Technical Lead:\n\n🚀 ${treviant.highlights.join("\n🚀 ")}\n\nHe handles everything from design to deployment!`;
+      return `**Treviant LLC** is Srikar's company where he serves as Founder & Principal Technical Lead.\n\n**The Story:**\nAfter years of working in corporate roles at Bank of America and HighRadius, Srikar realized he wanted to build products that directly impact people's lives. In 2024, he founded **Treviant LLC** — a creative lab where ideas turn into AI-driven applications.\n\nThe journey started with **StorySphere AI**, his first iOS journaling app. From there, he launched 5 products in 12 months across fintech, health, and productivity:\n\n🚀 ${treviant.highlights.join("\n🚀 ")}\n\nTreviant represents his vision: building tools that simplify decision-making in money, health, and life. He handles everything from design to deployment, turning concepts into real products used by hundreds of people.\n\n🔗 [Visit Treviant LLC](https://treviantco.com)`;
+    }
+  }
+  
+  // Company (without story keyword)
+  if (message.includes("company") && !message.includes("story")) {
+    const treviant = experiences.find(e => e.id === "treviant");
+    if (treviant) {
+      return `**Treviant LLC** is Srikar's company where he serves as Founder & Principal Technical Lead:\n\n🚀 ${treviant.highlights.join("\n🚀 ")}\n\nHe handles everything from design to deployment!\n\n🔗 [Visit Treviant LLC](https://treviantco.com)`;
     }
   }
 
@@ -180,5 +188,5 @@ function generateChatbotResponse(message: string): string {
   }
 
   // Default
-  return `I can help you learn about:\n\n• Srikar's **projects** (StorySphere, Finquora, OptionEdge, AI Resume Generator, etc.)\n• His **experience** and work history\n• His **skills** and technical expertise\n• His **achievements** and rankings\n• His **education** background (including GPA)\n• His **journey** from engineer to entrepreneur\n• How to **contact** him\n\nWhat would you like to explore?`;
+  return `I can help you learn about:\n\n• Srikar's **projects** (StorySphere, Finquora, OptionEdge, AI Resume Generator, etc.)\n• His **company story** (Treviant LLC)\n• His **experience** and work history\n• His **skills** and technical expertise\n• His **achievements** and rankings\n• His **education** background (including GPA)\n• His **journey** from engineer to entrepreneur\n• How to **contact** him\n\nWhat would you like to explore?`;
 }
