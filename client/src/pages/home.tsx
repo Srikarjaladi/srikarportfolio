@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigation } from "@/components/navigation";
 import { Chatbot } from "@/components/chatbot";
+import { JobOffersTicker } from "@/components/job-offers-ticker";
 import { Projects } from "@/components/projects";
 import { Skills } from "@/components/skills";
 import { Experience } from "@/components/experience";
@@ -192,6 +193,9 @@ export default function Home() {
           </AnimatePresence>
         </div>
       </section>
+
+      {/* Job Offers Ticker */}
+      <JobOffersTicker />
 
       {/* Traditional Portfolio Sections */}
       <AnimatePresence>
