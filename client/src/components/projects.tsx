@@ -239,6 +239,26 @@ export function Projects() {
                     )}
                   </div>
                 )}
+
+                {selectedProject.link && (
+                  <div className="pt-4">
+                    <Button
+                      asChild
+                      size="lg"
+                      className="w-full"
+                      data-testid={`button-visit-${selectedProject.id}`}
+                    >
+                      <a
+                        href={selectedProject.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <ExternalLink className="mr-2 h-5 w-5" />
+                        Visit {selectedProject.name}
+                      </a>
+                    </Button>
+                  </div>
+                )}
               </div>
             </DialogContent>
           </Dialog>
