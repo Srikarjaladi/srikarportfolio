@@ -13,6 +13,38 @@ interface Message {
   timestamp: Date;
 }
 
+function parseMarkdown(text: string) {
+  const parts: (string | JSX.Element)[] = [];
+  let currentIndex = 0;
+  let key = 0;
+
+  while (currentIndex < text.length) {
+    const boldStart = text.indexOf('**', currentIndex);
+    
+    if (boldStart === -1) {
+      parts.push(text.slice(currentIndex));
+      break;
+    }
+    
+    if (boldStart > currentIndex) {
+      parts.push(text.slice(currentIndex, boldStart));
+    }
+    
+    const boldEnd = text.indexOf('**', boldStart + 2);
+    
+    if (boldEnd === -1) {
+      parts.push(text.slice(boldStart));
+      break;
+    }
+    
+    const boldText = text.slice(boldStart + 2, boldEnd);
+    parts.push(<strong key={key++} className="font-semibold">{boldText}</strong>);
+    currentIndex = boldEnd + 2;
+  }
+  
+  return parts;
+}
+
 export function Chatbot() {
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -131,17 +163,12 @@ export function Chatbot() {
                 } rounded-2xl px-6 py-4`}
                 whileHover={{ scale: 1.01 }}
               >
-                <div className="text-sm sm:text-base whitespace-pre-wrap leading-relaxed">
-                  {message.content.split('\n').map((line, i) => {
-                    if (line.startsWith('**') && line.endsWith('**')) {
-                      return <strong key={i} className="block mb-2 text-lg">{line.replace(/\*\*/g, '')}</strong>;
-                    }
-                    if (line.startsWith('**')) {
-                      const parts = line.split('**');
-                      return <p key={i} className="mb-1"><strong>{parts[1]}</strong>{parts[2]}</p>;
-                    }
-                    return <p key={i} className="mb-1">{line}</p>;
-                  })}
+                <div className="text-sm sm:text-base leading-relaxed">
+                  {message.content.split('\n').map((line, i) => (
+                    <div key={i} className={i > 0 ? 'mt-2' : ''}>
+                      {parseMarkdown(line)}
+                    </div>
+                  ))}
                 </div>
               </motion.div>
 
