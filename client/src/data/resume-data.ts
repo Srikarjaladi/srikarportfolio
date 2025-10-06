@@ -14,7 +14,7 @@ export const projects: Project[] = [
       subscribers: "6 Pro",
     },
     icon: "BookOpen",
-    link: "https://apps.apple.com/storysphere",
+    link: "https://apps.apple.com/us/app/storysphere-ai/id6745638907",
   },
   {
     id: "finquora",
@@ -64,6 +64,19 @@ export const projects: Project[] = [
       custom: "in 48 hours",
     },
     icon: "Rocket",
+  },
+  {
+    id: "airesume",
+    name: "AI Resume Generator",
+    tagline: "Professional Resumes in Minutes",
+    type: "Web App",
+    tech: ["AI", "React", "TypeScript", "Modern UI"],
+    features: ["AI-powered resume creation", "Professional templates", "Smart formatting", "Instant download"],
+    metrics: {
+      custom: "AI-Powered",
+    },
+    icon: "FileText",
+    link: "https://airesume.tech",
   },
 ];
 
@@ -137,13 +150,6 @@ export const achievements: Achievement[] = [
     rank: "66",
     total: "3,150,000",
     description: "India's largest coding competition",
-  },
-  {
-    id: "goldman",
-    title: "Goldman Sachs Challenge",
-    rank: "Cleared",
-    total: "Both Rounds",
-    description: "Advanced coding assessment rounds",
   },
   {
     id: "founder",
