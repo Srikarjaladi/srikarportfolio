@@ -9,8 +9,8 @@ export const projects: Project[] = [
     tech: ["SwiftUI", "Firebase", "StoreKit 2", "AI/ML"],
     features: ["Voice journaling", "AI summaries", "Multilingual input", "Pro subscription"],
     metrics: {
-      users: "100+",
-      rating: "4.7⭐",
+      users: "200+",
+      rating: "4.8⭐",
       subscribers: "6 Pro",
     },
     icon: "BookOpen",
@@ -53,19 +53,6 @@ export const projects: Project[] = [
     icon: "Apple",
   },
   {
-    id: "resumerocket",
-    name: "ResumeRocket",
-    tagline: "Your Career, Fast-Tracked",
-    type: "SaaS",
-    tech: ["React", "Node.js", "NeonDB", "Stripe"],
-    features: ["JD matching", "Instant tailoring", "ATS optimization"],
-    metrics: {
-      users: "190",
-      custom: "in 48 hours",
-    },
-    icon: "Rocket",
-  },
-  {
     id: "airesume",
     name: "AI Resume Generator",
     tagline: "Professional Resumes in Minutes",
@@ -73,7 +60,7 @@ export const projects: Project[] = [
     tech: ["AI", "React", "TypeScript", "Modern UI"],
     features: ["AI-powered resume creation", "Professional templates", "Smart formatting", "Instant download"],
     metrics: {
-      custom: "AI-Powered",
+      users: "300+",
     },
     icon: "FileText",
     link: "https://airesume.tech",

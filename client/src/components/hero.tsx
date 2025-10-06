@@ -221,7 +221,7 @@ export function Hero() {
             { emoji: "📊", label: "Finquora", delay: 0.1 },
             { emoji: "⚙️", label: "OptionEdge", delay: 0.2 },
             { emoji: "🍎", label: "NutriTracker", delay: 0.3 },
-            { emoji: "📄", label: "ResumeRocket", delay: 0.4 },
+            { emoji: "📄", label: "AI Resume", delay: 0.4 },
           ].map((app) => (
             <motion.div
               key={app.label}

@@ -102,7 +102,7 @@ function generateChatbotResponse(message: string): string {
     const project = projects.find(p => p.id === "airesume");
     if (project) {
       const link = project.link ? `\n\n🔗 [Try AI Resume Generator](${project.link})` : '';
-      return `**AI Resume Generator** is one of Srikar's latest projects:\n\n✨ ${project.features.join("\n✨ ")}\n\nBuilt with ${project.tech.join(", ")}, it helps professionals create polished resumes in minutes using AI!${link}`;
+      return `**AI Resume Generator** is one of Srikar's latest projects:\n\n✨ ${project.features.join("\n✨ ")}\n\nBuilt with ${project.tech.join(", ")}, it has helped ${project.metrics.users} professionals create polished resumes in minutes using AI!${link}`;
     }
   }
 
