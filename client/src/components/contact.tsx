@@ -10,9 +10,12 @@ import { contactFormSchema, type ContactForm } from "@shared/schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useToast } from "@/hooks/use-toast";
 
 export function Contact() {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
 
   const form = useForm<ContactForm>({
     resolver: zodResolver(contactFormSchema),
@@ -24,10 +27,42 @@ export function Contact() {
   });
 
   const onSubmit = async (data: ContactForm) => {
-    console.log("Form submitted:", data);
-    setIsSubmitted(true);
-    form.reset();
-    setTimeout(() => setIsSubmitted(false), 3000);
+    setIsSubmitting(true);
+    
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send message");
+      }
+
+      const result = await response.json();
+      
+      setIsSubmitted(true);
+      form.reset();
+      
+      toast({
+        title: "Message Sent!",
+        description: result.message || "Thank you for reaching out! I'll get back to you soon.",
+      });
+      
+      setTimeout(() => setIsSubmitted(false), 3000);
+    } catch (error) {
+      console.error("Contact form error:", error);
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again or email me directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const socialLinks = [
@@ -141,11 +176,11 @@ export function Contact() {
                       <Button
                         type="submit"
                         className="w-full relative overflow-hidden group"
-                        disabled={isSubmitted}
+                        disabled={isSubmitting || isSubmitted}
                         data-testid="button-contact-submit"
                       >
                         <span className="relative z-10 flex items-center justify-center gap-2">
-                          {isSubmitted ? "Message Sent!" : "Send Message"}
+                          {isSubmitting ? "Sending..." : isSubmitted ? "Message Sent!" : "Send Message"}
                           <Send className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                         </span>
                         <motion.div

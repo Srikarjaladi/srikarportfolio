@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Send, Bot, User, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { projects, experiences, achievements, education, skillCategories, timelineEvents } from "@/data/resume-data";
+import { useToast } from "@/hooks/use-toast";
 
 interface Message {
   id: string;
@@ -34,88 +34,7 @@ export function Chatbot() {
     scrollToBottom();
   }, [messages]);
 
-  const generateResponse = (userMessage: string): string => {
-    const lowerMessage = userMessage.toLowerCase();
-
-    // Projects
-    if (lowerMessage.includes("project") || lowerMessage.includes("app") || lowerMessage.includes("built")) {
-      const projectList = projects.map(p => 
-        `**${p.name}** - ${p.tagline}\n${p.metrics.users ? `${p.metrics.users} users` : p.metrics.custom || ""}`
-      ).join("\n\n");
-      return `I've built ${projects.length} major products:\n\n${projectList}\n\nWould you like to know more about any specific project?`;
-    }
-
-    // StorySphere
-    if (lowerMessage.includes("storysphere") || lowerMessage.includes("journal")) {
-      const project = projects.find(p => p.id === "storysphere");
-      return `**StorySphere AI** is my iOS journaling app with AI-powered features:\n\n✨ ${project?.features.join("\n✨ ")}\n\nIt has ${project?.metrics.users} active users with a ${project?.metrics.rating} rating on the App Store!`;
-    }
-
-    // Finquora
-    if (lowerMessage.includes("finquora") || lowerMessage.includes("stock") || lowerMessage.includes("finance")) {
-      const project = projects.find(p => p.id === "finquora");
-      return `**Finquora** is my global stock portfolio app:\n\n📊 ${project?.features.join("\n📊 ")}\n\nBuilt with ${project?.tech.join(", ")}. It covers multiple markets: US, IN, UK, and JP!`;
-    }
-
-    // Experience
-    if (lowerMessage.includes("experience") || lowerMessage.includes("work") || lowerMessage.includes("job")) {
-      const exp = experiences.map(e => 
-        `**${e.company}** - ${e.role} (${e.duration})\n${e.highlights[0]}`
-      ).join("\n\n");
-      return `Here's my professional experience:\n\n${exp}\n\nI'm currently the Founder of Treviant LLC, where I've launched 5 products in 12 months!`;
-    }
-
-    // Treviant
-    if (lowerMessage.includes("treviant") || lowerMessage.includes("founder") || lowerMessage.includes("company")) {
-      const treviant = experiences.find(e => e.id === "treviant");
-      return `**Treviant LLC** is my company where I serve as Founder & Principal Technical Lead:\n\n🚀 ${treviant?.highlights.join("\n🚀 ")}\n\nI handle everything from design to deployment!`;
-    }
-
-    // Skills
-    if (lowerMessage.includes("skill") || lowerMessage.includes("technology") || lowerMessage.includes("tech stack")) {
-      const skills = skillCategories.map(cat => 
-        `**${cat.name}**: ${cat.skills.slice(0, 4).join(", ")}...`
-      ).join("\n");
-      return `My technical expertise spans ${skillCategories.length} major areas:\n\n${skills}\n\nI specialize in building full-stack applications with AI/ML integration!`;
-    }
-
-    // Achievements
-    if (lowerMessage.includes("achievement") || lowerMessage.includes("award") || lowerMessage.includes("rank")) {
-      const achList = achievements.map(a => 
-        `🏆 **${a.title}** - Ranked ${a.rank} out of ${a.total}`
-      ).join("\n");
-      return `Here are my key achievements:\n\n${achList}\n\nI've competed against millions and built products used by hundreds!`;
-    }
-
-    // Education
-    if (lowerMessage.includes("education") || lowerMessage.includes("degree") || lowerMessage.includes("university") || lowerMessage.includes("college")) {
-      const edu = education.map(e => 
-        `**${e.institution}**\n${e.degree} (${e.duration})${e.gpa !== "N/A" ? `\nGPA: ${e.gpa}` : ""}\nFocus: ${e.focus.join(", ")}`
-      ).join("\n\n");
-      return `My educational background:\n\n${edu}`;
-    }
-
-    // Journey/Timeline
-    if (lowerMessage.includes("journey") || lowerMessage.includes("story") || lowerMessage.includes("timeline") || lowerMessage.includes("path")) {
-      const journey = timelineEvents.map(e => 
-        `**${e.year} - ${e.title}**\n${e.description}`
-      ).join("\n\n");
-      return `Here's my journey from engineering to entrepreneurship:\n\n${journey}`;
-    }
-
-    // Contact
-    if (lowerMessage.includes("contact") || lowerMessage.includes("email") || lowerMessage.includes("reach") || lowerMessage.includes("phone")) {
-      return `📧 **Email**: srikarjaladi12@gmail.com\n📱 **Phone**: +1 (913) 762-3593\n\nYou can also find me on LinkedIn, GitHub, and the App Store. Feel free to reach out about opportunities, collaborations, or just to chat about tech!`;
-    }
-
-    // Background/About
-    if (lowerMessage.includes("who") || lowerMessage.includes("about") || lowerMessage.includes("background")) {
-      return `I'm **Venkata Sai Srikar Jaladi**, a software engineer and entrepreneur at the intersection of AI, finance, and product design.\n\n💼 **Current**: Founder of Treviant LLC\n🎓 **Education**: M.S. Computer Science (GPA 3.87) from University of Colorado Denver\n🚀 **Focus**: Building AI-driven applications that simplify decision-making in money, health, and life\n\nI don't just build software—I build stories, tools, and systems that improve lives!`;
-    }
-
-    // Default
-    return `I can help you learn about:\n\n• My **projects** (StorySphere, Finquora, OptionEdge, etc.)\n• My **experience** and work history\n• My **skills** and technical expertise\n• My **achievements** and rankings\n• My **education** background\n• My **journey** from engineer to entrepreneur\n• How to **contact** me\n\nWhat would you like to explore?`;
-  };
+  const { toast } = useToast();
 
   const handleSend = async () => {
     if (!input.trim()) return;
@@ -127,23 +46,52 @@ export function Chatbot() {
       timestamp: new Date(),
     };
 
+    const messageContent = input;
     setMessages((prev) => [...prev, userMessage]);
     setInput("");
     setIsTyping(true);
 
-    // Simulate AI thinking
-    setTimeout(() => {
-      const response = generateResponse(input);
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ message: messageContent }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to get response");
+      }
+
+      const data = await response.json();
+      
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: "assistant",
-        content: response,
-        timestamp: new Date(),
+        content: data.message,
+        timestamp: new Date(data.timestamp),
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
+    } catch (error) {
+      console.error("Chat error:", error);
+      toast({
+        title: "Error",
+        description: "Failed to get response. Please try again.",
+        variant: "destructive",
+      });
+      
+      const errorMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content: "I'm having trouble responding right now. Please try again in a moment.",
+        timestamp: new Date(),
+      };
+      setMessages((prev) => [...prev, errorMessage]);
+    } finally {
       setIsTyping(false);
-    }, 800);
+    }
   };
 
   const suggestedQuestions = [
