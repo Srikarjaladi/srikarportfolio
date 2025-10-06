@@ -82,7 +82,7 @@ function generateChatbotResponse(message: string): string {
   // Projects
   if (message.includes("project") || message.includes("app") || message.includes("built")) {
     const projectList = projects.map(p => {
-      const linkText = p.link ? `\n🔗 ${p.link}` : '';
+      const linkText = p.link ? `\n🔗 [View ${p.name}](${p.link})` : '';
       return `**${p.name}** - ${p.tagline}\n${p.metrics.users ? `${p.metrics.users} users` : p.metrics.custom || ""}${linkText}`;
     }).join("\n\n");
     return `Great question! Srikar has built ${projects.length} major products:\n\n${projectList}\n\nWould you like to know more details about any specific project?`;
@@ -92,7 +92,7 @@ function generateChatbotResponse(message: string): string {
   if (message.includes("storysphere") || message.includes("journal")) {
     const project = projects.find(p => p.id === "storysphere");
     if (project) {
-      const link = project.link ? `\n\n🔗 Download it here: ${project.link}` : '';
+      const link = project.link ? `\n\n🔗 [Download on the App Store](${project.link})` : '';
       return `**StorySphere AI** is Srikar's iOS journaling app with AI-powered features:\n\n✨ ${project.features.join("\n✨ ")}\n\nIt has ${project.metrics.users} active users with a ${project.metrics.rating} rating on the App Store!${link}`;
     }
   }
@@ -101,7 +101,7 @@ function generateChatbotResponse(message: string): string {
   if (message.includes("resume") && (message.includes("generator") || message.includes("ai"))) {
     const project = projects.find(p => p.id === "airesume");
     if (project) {
-      const link = project.link ? `\n\n🔗 Try it here: ${project.link}` : '';
+      const link = project.link ? `\n\n🔗 [Try AI Resume Generator](${project.link})` : '';
       return `**AI Resume Generator** is one of Srikar's latest projects:\n\n✨ ${project.features.join("\n✨ ")}\n\nBuilt with ${project.tech.join(", ")}, it helps professionals create polished resumes in minutes using AI!${link}`;
     }
   }

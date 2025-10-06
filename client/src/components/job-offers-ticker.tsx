@@ -31,23 +31,23 @@ export function JobOffersTicker() {
 
         {/* Infinite scroll ticker */}
         <div className="relative">
-          <div className="flex overflow-hidden">
+          <div className="flex overflow-hidden mask-fade">
             <motion.div
               className="flex gap-8 sm:gap-12 items-center"
               animate={{
-                x: [0, -100 * companies.length],
+                x: ["0%", "-50%"],
               }}
               transition={{
                 x: {
                   repeat: Infinity,
                   repeatType: "loop",
-                  duration: 30,
+                  duration: 40,
                   ease: "linear",
                 },
               }}
             >
               {/* Render companies twice for seamless loop */}
-              {[...companies, ...companies, ...companies].map((company, index) => {
+              {[...companies, ...companies].map((company, index) => {
                 const Icon = company.icon;
                 return (
                   <motion.div
@@ -65,8 +65,8 @@ export function JobOffersTicker() {
           </div>
 
           {/* Gradient fade on edges */}
-          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent pointer-events-none" />
+          <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent pointer-events-none z-10" />
+          <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent pointer-events-none z-10" />
         </div>
       </div>
     </section>

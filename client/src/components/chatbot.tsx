@@ -19,27 +19,66 @@ function parseMarkdown(text: string) {
   let key = 0;
 
   while (currentIndex < text.length) {
+    // Check for links first: [text](url)
+    const linkStart = text.indexOf('[', currentIndex);
     const boldStart = text.indexOf('**', currentIndex);
     
-    if (boldStart === -1) {
+    // Determine which comes first
+    const nextSpecial = linkStart === -1 ? boldStart : 
+                        boldStart === -1 ? linkStart :
+                        Math.min(linkStart, boldStart);
+    
+    if (nextSpecial === -1) {
       parts.push(text.slice(currentIndex));
       break;
     }
     
-    if (boldStart > currentIndex) {
-      parts.push(text.slice(currentIndex, boldStart));
+    // Add text before special marker
+    if (nextSpecial > currentIndex) {
+      parts.push(text.slice(currentIndex, nextSpecial));
     }
     
-    const boldEnd = text.indexOf('**', boldStart + 2);
-    
-    if (boldEnd === -1) {
-      parts.push(text.slice(boldStart));
-      break;
+    // Handle link
+    if (nextSpecial === linkStart) {
+      const linkTextEnd = text.indexOf(']', linkStart);
+      if (linkTextEnd !== -1 && text[linkTextEnd + 1] === '(') {
+        const linkUrlEnd = text.indexOf(')', linkTextEnd + 1);
+        if (linkUrlEnd !== -1) {
+          const linkText = text.slice(linkStart + 1, linkTextEnd);
+          const linkUrl = text.slice(linkTextEnd + 2, linkUrlEnd);
+          parts.push(
+            <a 
+              key={key++} 
+              href={linkUrl} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-primary hover:underline font-medium"
+            >
+              {linkText}
+            </a>
+          );
+          currentIndex = linkUrlEnd + 1;
+          continue;
+        }
+      }
+      parts.push(text[linkStart]);
+      currentIndex = linkStart + 1;
+      continue;
     }
     
-    const boldText = text.slice(boldStart + 2, boldEnd);
-    parts.push(<strong key={key++} className="font-semibold">{boldText}</strong>);
-    currentIndex = boldEnd + 2;
+    // Handle bold
+    if (nextSpecial === boldStart) {
+      const boldEnd = text.indexOf('**', boldStart + 2);
+      
+      if (boldEnd === -1) {
+        parts.push(text.slice(boldStart));
+        break;
+      }
+      
+      const boldText = text.slice(boldStart + 2, boldEnd);
+      parts.push(<strong key={key++} className="font-semibold">{boldText}</strong>);
+      currentIndex = boldEnd + 2;
+    }
   }
   
   return parts;
@@ -50,7 +89,7 @@ export function Chatbot() {
     {
       id: "1",
       role: "assistant",
-      content: "👋 Hi! I'm Srikar's AI assistant. I can tell you about his experience, projects, skills, education, and achievements. What would you like to know?",
+      content: "👋 Hi! I'm Srikar's AI assistant. I can help you learn about:\n\n• His projects (StorySphere, Finquora, OptionEdge, AI Resume Generator, etc.)\n• His experience and work history\n• His skills and technical expertise\n• His achievements and rankings\n• His education background\n• His journey from engineer to entrepreneur\n• How to contact him\n\nWhat would you like to explore?",
       timestamp: new Date(),
     },
   ]);
@@ -128,8 +167,8 @@ export function Chatbot() {
 
   const suggestedQuestions = [
     "Tell me about your projects",
-    "What's your experience?",
-    "What are your skills?",
+    "What's Srikar's GPA?",
+    "What are your achievements?",
     "How can I contact you?",
   ];
 
